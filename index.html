@@ -61,7 +61,12 @@
         <!-- Current: 5f4305a5ccd7c475b0cad1e55fda2059085d57b0.png -->
         <img src="1_logo.png" alt="Buji Logo" class="logo-image" />
       </a>
-      <nav class="site-nav">
+      <button class="hamburger-menu" id="hamburgerMenu" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
         <a href="index.html" class="nav-link">Home</a>
         <a href="how-it-works.html" class="nav-link">How it works</a>
         <a href="safety.html" class="nav-link">Safety</a>
@@ -470,6 +475,25 @@
       
       autoScroll();
 
+      // Hamburger menu toggle
+      const hamburgerMenu = document.getElementById('hamburgerMenu');
+      const siteNav = document.getElementById('siteNav');
+      
+      if (hamburgerMenu && siteNav) {
+        hamburgerMenu.addEventListener('click', () => {
+          hamburgerMenu.classList.toggle('active');
+          siteNav.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a nav link
+        document.querySelectorAll('.nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            hamburgerMenu.classList.remove('active');
+            siteNav.classList.remove('active');
+          });
+        });
+      }
+
       // Fade in on scroll functionality
       const observerOptions = {
         threshold: 0.1,
@@ -525,8 +549,8 @@
       });
 
       // Form submission using FormSubmit (works immediately, no setup required)
-      // FormSubmit sends emails directly to hello@buji.health
-      const formEndpoint = 'https://formsubmit.co/hello@buji.health';
+      // FormSubmit sends emails directly to shou.rahman@icloud.com
+      const formEndpoint = 'https://formsubmit.co/shou.rahman@icloud.com';
       
       questionForm.addEventListener('submit', function(e) {
         e.preventDefault();
@@ -561,7 +585,8 @@
             message: `Question from ${firstName} ${lastName} (${email}):\n\n${question}`,
             _subject: `Question from ${firstName} ${lastName}`,
             _captcha: false,
-            _template: 'box'
+            _template: 'box',
+            _next: window.location.href
           })
         })
         .then(response => {
@@ -575,14 +600,17 @@
               closeModalFunc();
             }, 3000);
           } else {
-            throw new Error('Form submission failed');
+            return response.text().then(text => {
+              console.error('FormSubmit Error:', text);
+              throw new Error('Form submission failed: ' + text);
+            });
           }
         })
         .catch(error => {
           console.error('Form Error:', error);
           submitBtn.disabled = false;
           submitBtn.textContent = originalBtnText;
-          alert('There was an error sending your question. Please try again or contact us directly at hello@buji.health');
+          alert('There was an error sending your question. Please check that shou.rahman@icloud.com has verified the FormSubmit email, or contact us directly at shou.rahman@icloud.com');
         });
       });
     </script>

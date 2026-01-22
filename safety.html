@@ -14,7 +14,12 @@
       <a href="index.html" class="logo">
         <img src="1_logo.png" alt="Buji Logo" class="logo-image" />
       </a>
-      <nav class="site-nav">
+      <button class="hamburger-menu" id="hamburgerMenu" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
         <a href="index.html" class="nav-link">Home</a>
         <a href="how-it-works.html" class="nav-link">How it works</a>
         <a href="safety.html" class="nav-link">Safety</a>
@@ -140,6 +145,25 @@
 
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Hamburger menu toggle
+      const hamburgerMenu = document.getElementById('hamburgerMenu');
+      const siteNav = document.getElementById('siteNav');
+      
+      if (hamburgerMenu && siteNav) {
+        hamburgerMenu.addEventListener('click', () => {
+          hamburgerMenu.classList.toggle('active');
+          siteNav.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a nav link
+        document.querySelectorAll('.nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            hamburgerMenu.classList.remove('active');
+            siteNav.classList.remove('active');
+          });
+        });
+      }
     </script>
   </footer>
 
