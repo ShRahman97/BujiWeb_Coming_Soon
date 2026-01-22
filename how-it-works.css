@@ -1,22 +1,37 @@
 /* How It Works Page Styles */
 
 .how-it-works-section {
-  padding: 0 0 80px; /* no top padding */
+  padding: 0;
   background: var(--bg);
 }
 
-/* Header now left-aligned, similar feel to main page hero */
-.how-it-works-header {
-  text-align: left;
-  max-width: 600px;
-  margin: 0 0 40px;
+/* Hero Section with Full-Width Image */
+.how-it-works-hero-section {
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
 }
 
-.how-it-works-header h1 {
-  font-size: 48px;
+.hero-full-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% center; /* Crop slightly to the left */
+  display: block;
+}
+
+/* Title and Subtitle Section */
+.how-it-works-text-section {
+  background: var(--bg);
+  padding: 40px 0;
+}
+
+.how-it-works-title {
+  font-size: 72px;
   font-weight: 600;
   margin: 0 0 24px;
   color: var(--text);
+  line-height: 1.1;
 }
 
 .how-it-works-subtitle {
@@ -26,43 +41,57 @@
   margin: 0;
 }
 
-/* Full-width hero image (edge-to-edge, no filters) */
-.how-it-works-hero {
-  margin: 0 0 80px;
-  border-radius: 0;
-  overflow: hidden;
-  box-shadow: none;
-}
-
-.hero-image {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
 /* Steps Container */
+.steps-container-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.steps-container-wrapper::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
 .steps-container {
-  max-width: 1000px;
-  margin: 0 auto;
+  display: flex;
+  flex-direction: row;
+  width: max-content;
+  min-height: 80vh;
   position: relative;
 }
 
 .step-item {
-  min-height: 100vh;
+  min-width: 100vw;
+  width: 100vw;
+  min-height: 80vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 100px 0;
+  flex-shrink: 0;
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+}
+
+.step-item.active {
+  opacity: 1;
 }
 
 .step-layout {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 60px;
+  grid-template-columns: 0.8fr 0.4fr 1fr;
+  gap: 40px;
   align-items: center;
   width: 100%;
   max-width: 1400px;
   margin: 0 auto;
+  padding: 0 20px;
 }
 
 .step-left,
@@ -80,9 +109,9 @@
 }
 
 .step-right h2 {
-  font-size: 36px;
+  font-size: 32px;
   font-weight: 600;
-  margin: 0 0 20px;
+  margin: 0 0 16px;
   color: var(--text);
 }
 
@@ -90,15 +119,43 @@
   font-size: 16px;
   color: var(--muted);
   line-height: 1.7;
-  margin: 0;
+  margin: 0 0 32px;
   max-width: 400px;
+}
+
+.step-navigation {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.step-nav-btn {
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.step-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 /* Phone Container with Floating Images */
 .phone-container {
   position: relative;
   width: 100%;
-  max-width: 350px;
+  max-width: 240px;
+}
+
+/* Make Step 1, Step 2, Step 3, and Step 5 images bigger */
+.step-item[data-step="1"] .phone-container,
+.step-item[data-step="2"] .phone-container,
+.step-item[data-step="3"] .phone-container,
+.step-item[data-step="5"] .phone-container {
+  max-width: 320px;
 }
 
 .phone-base {
@@ -120,23 +177,23 @@
 
 /* Step 1 - One large image on left, two smaller on right */
 .step-item[data-step="1"] .floating-1 {
-  left: -180px;
+  left: -120px;
   top: 50%;
   transform: translateY(-50%) rotate(-5deg);
-  max-width: 180px;
+  max-width: 120px;
 }
 
 .step-item[data-step="1"] .floating-2 {
   top: 20%;
-  right: 150px;
-  max-width: 100px;
+  right: -20px;
+  max-width: 70px;
   transform: rotate(8deg);
 }
 
 .step-item[data-step="1"] .floating-3 {
   bottom: 20%;
-  right: -25px;
-  max-width: 100px;
+  right: -15px;
+  max-width: 70px;
   transform: rotate(-5deg);
 }
 
@@ -145,49 +202,49 @@
   top: 15%;
   left: 50%;
   transform: translateX(-50%) rotate(3deg);
-  max-width: 140px;
+  max-width: 100px;
 }
 
 .step-item[data-step="2"] .floating-2 {
   top: 50%;
   left: 50%;
   transform: translateX(-50%) translateY(-50%) rotate(-2deg);
-  max-width: 140px;
+  max-width: 100px;
 }
 
 /* Step 3 - Default floating positions */
 .step-item[data-step="3"] .floating-1 {
   top: 15%;
-  right: -20px;
-  max-width: 120px;
+  right: -15px;
+  max-width: 85px;
   transform: rotate(5deg);
 }
 
 .step-item[data-step="3"] .floating-2 {
   top: 45%;
-  right: -30px;
-  max-width: 120px;
+  right: -20px;
+  max-width: 85px;
   transform: rotate(-8deg);
 }
 
 .step-item[data-step="3"] .floating-3 {
   bottom: 20%;
-  right: -15px;
-  max-width: 120px;
+  right: -10px;
+  max-width: 85px;
   transform: rotate(3deg);
 }
 
 /* Step Number Circle */
 .step-number-circle {
-  width: 120px;
-  height: 120px;
+  width: 70px;
+  height: 70px;
   border-radius: 50%;
   background: #CBE898;
   color: #1a5632;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 48px;
+  font-size: 32px;
   font-weight: 600;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
 }
@@ -195,7 +252,7 @@
 /* Step Image Full */
 .step-image-full {
   width: 100%;
-  max-width: 500px;
+  max-width: 320px;
   height: auto;
   border-radius: 20px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
@@ -205,8 +262,8 @@
 .step-5-images {
   position: relative;
   width: 100%;
-  max-width: 400px;
-  height: 500px;
+  max-width: 280px;
+  height: 350px;
 }
 
 .overlapping-images {
@@ -258,12 +315,9 @@
 .why-choose-title {
   font-size: 40px;
   font-weight: 600;
-  text-align: center;
+  text-align: left;
   margin: 0 0 60px;
   color: var(--text);
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 .why-choose-grid {
@@ -274,24 +328,88 @@
   margin: 0 auto;
 }
 
-.why-card {
-  background: #ffffff;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+/* Flip Card Container */
+.why-card-flip {
+  perspective: 1000px;
+  height: 100%;
+  min-height: 400px;
+  transition: transform 0.3s ease;
 }
 
-.why-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+.why-card-flip:hover {
+  animation: pulse-hover 1.5s ease-in-out infinite;
+  cursor: pointer;
+}
+
+@keyframes pulse-hover {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+.why-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.why-card-flip.flipped .why-card-inner {
+  transform: rotateY(180deg);
+}
+
+.why-card-front,
+.why-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.why-card-back {
+  transform: rotateY(180deg);
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.why-card-back-content {
+  padding: 40px;
+  text-align: center;
+}
+
+.why-card-back-content p {
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.why-card-front {
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .why-card-image {
   width: 100%;
-  height: 200px;
+  height: 60%;
+  min-height: 240px;
   overflow: hidden;
   background: var(--bg-pale);
+  flex-shrink: 0;
 }
 
 .why-card-image img {
@@ -301,7 +419,11 @@
 }
 
 .why-card-content {
-  padding: 24px;
+  padding: 16px 20px;
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .why-card-content h3 {
@@ -315,11 +437,51 @@
   font-size: 14px;
   color: var(--muted);
   line-height: 1.6;
-  margin: 0;
+  margin: 0 0 8px;
+}
+
+.why-card-more {
+  position: absolute;
+  bottom: 16px;
+  right: 20px;
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+
+.why-card-flip:hover .why-card-more {
+  opacity: 1;
+}
+
+/* Fade in on scroll */
+.fade-in-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Responsive */
 @media (max-width: 1024px) {
+  .how-it-works-hero-section {
+    height: 450px;
+  }
+
+  .how-it-works-title {
+    font-size: 56px;
+    max-width: 500px;
+  }
+
+  .how-it-works-subtitle {
+    max-width: 500px;
+  }
+
   .step-layout {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -333,11 +495,27 @@
   .step-right p {
     max-width: 100%;
   }
+
+  .step-navigation {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
 }
 
 @media (max-width: 768px) {
-  .how-it-works-header h1 {
-    font-size: 36px;
+  .how-it-works-hero-section {
+    height: 400px;
+  }
+
+  .how-it-works-title {
+    font-size: 42px;
+    max-width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .how-it-works-subtitle {
+    font-size: 16px;
+    max-width: 100%;
   }
 
   .step-right h2 {
@@ -375,61 +553,4 @@
   .why-choose-grid {
     grid-template-columns: 1fr;
   }
-}
-
-/* Hero with text over image */
-.how-it-hero-wrapper {
-  position: relative;
-  width: 100%;
-  height: 520px; /* tweak this if you want a taller/shorter hero */
-  overflow: hidden;
-}
-
-.how-it-hero-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* full-width overlay, but content aligned to left via inner .container */
-.how-it-hero-text {
-  position: absolute;
-  top: 80px;   /* controls vertical position of the text */
-  left: 0;
-  right: 0;
-  color: #ffffff;
-}
-
-.how-it-hero-text .container {
-  max-width: 600px;  /* same as before */
-}
-
-.how-it-hero-text h1 {
-  font-size: 48px;
-  font-weight: 600;
-  margin: 0 0 16px;
-}
-
-.how-it-hero-text p {
-  font-size: 18px;
-  line-height: 1.6;
-  margin: 0;
-}
-
-/* Step 1 overlap */
-.step-item[data-step="1"] {
-  margin-top: -180px;  /* pulls step 1 up over hero image */
-  position: relative;
-  z-index: 5;
-}
-
-/* keep right-hand text OFF the image */
-.step-item[data-step="1"] .step-right {
-  padding-top: 200px; /* pushes text down */
-}
-
-/* ensure left image stack is above hero */
-.step-item[data-step="1"] .step-left {
-  z-index: 10;
 }
