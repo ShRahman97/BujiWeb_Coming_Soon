@@ -38,7 +38,7 @@
 }
 
 .safety-mission-subtitle {
-  font-size: 56px;
+  font-size: 40px;
 }
 
 .surgeon-led-highlight {
@@ -76,6 +76,68 @@
   object-fit: cover;
   object-position: center 20%;
   display: block;
+}
+
+/* Fade in on scroll */
+.fade-in-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Buji App Section */
+.safety-app-section {
+  padding: 80px 0;
+  background: var(--bg);
+}
+
+.safety-app-header {
+  font-size: 40px;
+  font-weight: 600;
+  text-align: left;
+  margin: 0 0 40px;
+  color: var(--text);
+}
+
+.safety-app-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.safety-app-image-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background: transparent;
+}
+
+.safety-app-image {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  background: transparent;
+}
+
+.safety-app-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.safety-app-privacy-text {
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.6;
+  margin: 0;
 }
 
 /* Insurance Section */
@@ -155,7 +217,7 @@
   }
 
   .safety-mission-subtitle {
-    font-size: 40px;
+    font-size: 32px;
   }
 
   .safety-mission-text {
@@ -228,6 +290,15 @@
 
   .insurance-header {
     font-size: 32px;
+  }
+
+  .safety-app-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .safety-app-actions {
+    justify-content: center;
   }
 
   .safety-price-section {

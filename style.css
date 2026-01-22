@@ -424,6 +424,18 @@ body {
   color: #ffffff;
 }
 
+/* Fade in on scroll */
+.fade-in-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* ---- Carousel ---- */
 
 .carousel-container {
@@ -514,8 +526,9 @@ body {
 }
 
 .planning-stack {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
   gap: 16px;
 }
 
@@ -534,6 +547,12 @@ body {
   height: 80px;
   object-fit: cover;
   border-radius: 12px;
+}
+
+.feature-card img[src="Rectangle 106.png"] {
+  object-fit: contain;
+  object-position: center;
+  background: var(--bg-pale);
 }
 
 .feature-card-content {

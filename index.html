@@ -154,7 +154,7 @@
     </section>
 
     <!-- PLANNING / FEATURES -->
-    <section class="section light" id="planning">
+    <section class="section light fade-in-on-scroll" id="planning">
       <div class="container planning-inner">
         <div class="planning-copy">
           <h2>We plan it all so you can focus on you</h2>
@@ -176,7 +176,7 @@
           <!-- FEATURE IMAGE 2: Second feature card - Small square/landscape image (80x80px displayed) -->
           <!-- Current: c6faf8a3cd37becffd3e008c02a09e0b22c5f0aa.png -->
           <article class="feature-card">
-            <img src="c6faf8a3cd37becffd3e008c02a09e0b22c5f0aa.png" alt="Eligibility" />
+            <img src="c7f180ea1f122fb989dcff8133267a259fcf29ea.jpg" alt="Eligibility" />
             <div class="feature-card-content">
               <p class="feature-eyebrow">Eligibility</p>
               <p class="feature-body">UK doctors screen every case. We only proceed if it's right for you.</p>
@@ -189,7 +189,7 @@
             <img src="5f4305a5ccd7c475b0cad1e55fda2059085d57b0.png" alt="Procedure volume" />
             <div class="feature-card-content">
               <p class="feature-eyebrow">Procedure Volume</p>
-              <p class="feature-body">We cap how many procedures your surgeon does per day. Quality over quantity, always.</p>
+              <p class="feature-body">We cap how many procedures your surgeon does per day. You become our No. 1 priority! Quality over quantity, always.</p>
             </div>
           </article>
 
@@ -207,7 +207,7 @@
     </section>
 
     <!-- CONFIDENCE / TREATMENTS -->
-    <section class="section section-pale" id="treatments">
+    <section class="section section-pale fade-in-on-scroll" id="treatments">
       <div class="container treatments-inner">
         <header class="section-header section-header-split">
           <h2>Confidence, Curated</h2>
@@ -304,7 +304,7 @@
     </section> -->
 
     <!-- FAQS -->
-    <section class="section" id="faqs">
+    <section class="section fade-in-on-scroll" id="faqs">
       <div class="container faqs-container">
         <div class="faq-header">
           <h2>Questions?<br />We love them.</h2>
@@ -316,7 +316,7 @@
             <summary>Is Buji a Clinic?</summary>
             <div class="faq-body">
               <p>
-                Nope. We're your concierge. We work with the best clinics and only show you options we've personally vetted.
+                Nope. We're your concierge. We work with the best surgeons to create an all inclusive package for you, and only show you options we've personally vetted.
               </p>
             </div>
           </details>
@@ -325,7 +325,7 @@
             <summary>Who checks if I'm eligible?</summary>
             <div class="faq-body">
               <p>
-                Our network of UK registered and domicilied G.Ps and Tricologists checks and signs off on your eligibility.
+                Our network of UK registered and domicilied doctors and tricologists checks and signs off on your eligibility.
               </p>
             </div>
           </details>
@@ -343,7 +343,7 @@
             <summary>What happens if something goes wrong?</summary>
             <div class="faq-body">
               <p>
-                BujiCover is applied to all purchases, meaning we attempt to rectify any procedures at U.K clinics (at our expense). Alternatively, offer a full reimbursement of the procedure cost.
+                BujiCover is our insurance product and is applied to all purchases. You get medical travel insurance to protect you while abroad. If anything goes wrong after returning home we attempt to rectify any procedures at U.K clinics (at our expense). Alternatively, we offer a full reimbursement of the procedure cost.
               </p>
             </div>
           </details>
@@ -353,7 +353,7 @@
 
     <!-- FINAL CTA SECTION: Full-width banner with background image -->
     <!-- "We're reimagining global healthcare access starting with elective care." -->
-    <section class="section section-app" id="contact">
+    <section class="section section-app fade-in-on-scroll" id="contact">
       <!-- CTA BACKGROUND IMAGE: Full-width background image for final section -->
       <!-- Current: fc37e4bfc0fa5dd1b2d376e2aad220c6eac5d3f6.png -->
       <!-- Suggested content: Atmospheric image - person with phone, medical/travel theme (1920x500px optimal) -->
@@ -404,10 +404,6 @@
 
     <div class="container footer-bottom">
       <p>© <span id="year"></span> Buji Health Ltd. All rights reserved.</p>
-      <div class="footer-bottom-links">
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-      </div>
     </div>
 
     <!-- Floating WhatsApp Button -->
@@ -473,6 +469,24 @@
       track.innerHTML += cards;
       
       autoScroll();
+
+      // Fade in on scroll functionality
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.fade-in-on-scroll').forEach(el => {
+        observer.observe(el);
+      });
 
       // WhatsApp Float Button - Fixed to +44 7424842825
       // WhatsApp link format: https://wa.me/447424842825 (no + sign, no spaces)
