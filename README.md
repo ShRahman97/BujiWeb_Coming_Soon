@@ -1,2 +1,28 @@
-# BujiWeb_Coming_Soon
-HTML and CSS code for the Buji Website
+# Buji Website
+
+Static HTML and CSS for the Buji website, with browser-side JavaScript for interactive elements.
+
+## Local preview
+
+Clone or download the repository, then serve its root directory with any static web server. For example, if Python 3 is installed:
+
+```sh
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000/ in your browser.
+
+## Page structure
+
+- `index.html` — homepage, treatment overview and contact options
+- `how-it-works.html` — patient journey
+- `safety.html` — safety information
+- `about-us.html` and `careers.html` — company information
+- `privacy.html` and `terms.html` — legal pages
+- `style.css` — shared styling; page-specific CSS lives alongside its HTML
+
+## Before publishing
+
+Check desktop and mobile layouts, navigation, image loading, and keyboard access. Verify contact and app-download links before release. Test forms with an authorised test procedure; do not submit patient information as a test.
+
+Keep the homepage logo and hero images eager-loaded; images in lower sections can use native lazy loading.
