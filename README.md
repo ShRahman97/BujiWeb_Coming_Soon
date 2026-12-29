@@ -26,3 +26,8 @@ Open http://localhost:8000/ in your browser.
 Check desktop and mobile layouts, navigation, image loading, and keyboard access. Verify contact and app-download links before release. Test forms with an authorised test procedure; do not submit patient information as a test.
 
 Keep the homepage logo and hero images eager-loaded; images in lower sections can use native lazy loading.
+
+## Homepage metadata and links
+
+- Keep the page title, description and Open Graph title/description in the `<head>` of `index.html` aligned with the visible homepage copy.
+- Before release, replace every `YOUR_APP_ID` placeholder in the App Store links with the verified listing ID and test the links on a phone. Do not infer the ID from the app name.
