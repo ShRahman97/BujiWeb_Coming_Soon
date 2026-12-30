@@ -65,13 +65,13 @@
         <!-- Current: 5f4305a5ccd7c475b0cad1e55fda2059085d57b0.png -->
         <img src="1_logo.png" alt="Buji Logo" class="logo-image" />
       </a>
-      <button class="hamburger-menu" id="hamburgerMenu" aria-label="Toggle menu">
+      <button type="button" class="hamburger-menu" id="hamburgerMenu" aria-label="Toggle menu" aria-controls="siteNav" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
       </button>
       <nav class="site-nav" id="siteNav">
-        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html" class="nav-link" aria-current="page">Home</a>
         <a href="how-it-works.html" class="nav-link">How it works</a>
         <a href="safety.html" class="nav-link">Safety</a>
         <a href="about-us.html" class="nav-link">About Us</a>
@@ -479,23 +479,41 @@
       
       autoScroll();
 
-      // Hamburger menu toggle
+      // Keep mobile menu visibility and keyboard access in sync
       const hamburgerMenu = document.getElementById('hamburgerMenu');
       const siteNav = document.getElementById('siteNav');
-      
+
       if (hamburgerMenu && siteNav) {
+        const mobileMenu = window.matchMedia('(max-width: 768px)');
+
+        function setMenuOpen(open) {
+          const expanded = mobileMenu.matches && open;
+          if (mobileMenu.matches && !expanded && siteNav.contains(document.activeElement)) {
+            hamburgerMenu.focus();
+          }
+          hamburgerMenu.classList.toggle('active', expanded);
+          siteNav.classList.toggle('active', expanded);
+          hamburgerMenu.setAttribute('aria-expanded', String(expanded));
+          siteNav.inert = mobileMenu.matches && !expanded;
+        }
+
+        setMenuOpen(false);
         hamburgerMenu.addEventListener('click', () => {
-          hamburgerMenu.classList.toggle('active');
-          siteNav.classList.toggle('active');
+          setMenuOpen(!siteNav.classList.contains('active'));
         });
 
-        // Close menu when clicking on a nav link
-        document.querySelectorAll('.nav-link').forEach(link => {
-          link.addEventListener('click', () => {
-            hamburgerMenu.classList.remove('active');
-            siteNav.classList.remove('active');
-          });
+        siteNav.querySelectorAll('.nav-link').forEach(link => {
+          link.addEventListener('click', () => setMenuOpen(false));
         });
+
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && mobileMenu.matches && siteNav.classList.contains('active')) {
+            setMenuOpen(false);
+            hamburgerMenu.focus();
+          }
+        });
+
+        mobileMenu.addEventListener('change', () => setMenuOpen(false));
       }
 
       // Fade in on scroll functionality
