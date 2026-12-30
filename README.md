@@ -31,3 +31,8 @@ Keep the homepage logo and hero images eager-loaded; images in lower sections ca
 
 - Keep the page title, description and Open Graph title/description in the `<head>` of `index.html` aligned with the visible homepage copy.
 - Before release, replace every `YOUR_APP_ID` placeholder in the App Store links with the verified listing ID and test the links on a phone. Do not infer the ID from the app name.
+
+## Mobile navigation checks
+
+- At widths of 768px or less, open the homepage menu using Enter or Space on the menu button. Tab through the links, then press Escape; focus should return to the menu button.
+- With the menu closed, Tab should skip the hidden navigation links. Resize above 768px to confirm that the desktop navigation is available again.
