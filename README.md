@@ -36,3 +36,8 @@ Keep the homepage logo and hero images eager-loaded; images in lower sections ca
 
 - At widths of 768px or less, open the homepage menu using Enter or Space on the menu button. Tab through the links, then press Escape; focus should return to the menu button.
 - With the menu closed, Tab should skip the hidden navigation links. Resize above 768px to confirm that the desktop navigation is available again.
+
+## Carousel checks
+
+- Pause the homepage carousel and scroll horizontally to reach all four cards. Resume playback and confirm that the strip animates once, without accelerating.
+- Enable the operating system's reduced-motion setting and reload: the carousel should start in manual-scroll mode. Keyboard focus on the scrolling region should also pause playback.
