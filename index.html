@@ -126,7 +126,10 @@
       <!-- CAROUSEL SECTION: Auto-scrolling carousel of patient/treatment images -->
       <!-- These images appear in the horizontal scrolling cards below the hero section -->
       <div class="carousel-container">
-        <div class="carousel-wrapper">
+        <div class="container" style="display: flex; justify-content: flex-end; margin-bottom: 12px;">
+          <button type="button" class="btn btn-outline" id="carouselToggle" aria-controls="carouselViewport">Play carousel</button>
+        </div>
+        <div class="carousel-wrapper" id="carouselViewport" role="region" aria-label="Buji carousel" tabindex="0" style="overflow-x: auto;">
           <div class="carousel-track" id="carouselTrack">
             <!-- CAROUSEL IMAGE 1: First card in carousel -->
             <!-- Current: c494310937b5ae7f22f1c8210fb29eff7fa7ad12.png -->
@@ -459,25 +462,67 @@
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
       
-      // Simple carousel auto-scroll
+      // Carousel motion control, with a manual scroll mode
       const track = document.getElementById('carouselTrack');
-      let scrollAmount = 0;
-      const scrollSpeed = 0.5;
-      
-      function autoScroll() {
-        scrollAmount += scrollSpeed;
-        if (scrollAmount >= track.scrollWidth / 2) {
-          scrollAmount = 0;
+      const carouselViewport = document.getElementById('carouselViewport');
+      const carouselToggle = document.getElementById('carouselToggle');
+
+      if (track && carouselViewport && carouselToggle) {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const originalCards = Array.from(track.children);
+        let copies = [];
+        let frameId = null;
+        let scrollAmount = 0;
+
+        function animateCarousel() {
+          const loopWidth = copies[0].offsetLeft - originalCards[0].offsetLeft;
+          if (loopWidth > 0) {
+            scrollAmount = (scrollAmount + 0.5) % loopWidth;
+            track.style.transform = `translateX(-${scrollAmount}px)`;
+          }
+          frameId = requestAnimationFrame(animateCarousel);
         }
-        track.style.transform = `translateX(-${scrollAmount}px)`;
-        requestAnimationFrame(autoScroll);
+
+        function playCarousel() {
+          if (frameId !== null || !originalCards.length) return;
+          scrollAmount = carouselViewport.scrollLeft;
+          carouselViewport.scrollLeft = 0;
+          carouselViewport.style.overflowX = 'hidden';
+          copies = originalCards.map(card => {
+            const copy = card.cloneNode(true);
+            copy.setAttribute('aria-hidden', 'true');
+            copy.inert = true;
+            track.appendChild(copy);
+            return copy;
+          });
+          carouselToggle.textContent = 'Pause carousel';
+          frameId = requestAnimationFrame(animateCarousel);
+        }
+
+        function pauseCarousel() {
+          if (frameId !== null) cancelAnimationFrame(frameId);
+          frameId = null;
+          copies.forEach(copy => copy.remove());
+          copies = [];
+          track.style.transform = '';
+          carouselViewport.style.overflowX = 'auto';
+          carouselViewport.scrollLeft = scrollAmount;
+          carouselToggle.textContent = 'Play carousel';
+        }
+
+        carouselToggle.addEventListener('click', () => {
+          if (frameId === null) playCarousel();
+          else pauseCarousel();
+        });
+        carouselViewport.addEventListener('focusin', () => {
+          if (frameId !== null) pauseCarousel();
+        });
+        reducedMotion.addEventListener('change', event => {
+          if (event.matches && frameId !== null) pauseCarousel();
+        });
+
+        if (!reducedMotion.matches) playCarousel();
       }
-      
-      // Duplicate cards for infinite scroll effect
-      const cards = track.innerHTML;
-      track.innerHTML += cards;
-      
-      autoScroll();
 
       // Keep mobile menu visibility and keyboard access in sync
       const hamburgerMenu = document.getElementById('hamburgerMenu');
