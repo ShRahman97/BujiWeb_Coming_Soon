@@ -320,7 +320,7 @@
       <div class="container faqs-container">
         <div class="faq-header">
           <h2>Questions?<br />We love them.</h2>
-          <button class="btn btn-dark" id="askQuestionBtn">Ask a question</button>
+          <button type="button" class="btn btn-dark" id="askQuestionBtn" aria-haspopup="dialog" aria-controls="questionModal">Ask a question</button>
         </div>
 
         <div class="faq-list">
@@ -427,9 +427,9 @@
 
     <!-- Ask Question Modal -->
     <div class="modal-overlay" id="questionModal">
-      <div class="modal-content">
-        <button class="modal-close" id="closeModal">&times;</button>
-        <h2>Ask a Question</h2>
+      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="questionModalTitle">
+        <button type="button" class="modal-close" id="closeModal" aria-label="Close question dialog">&times;</button>
+        <h2 id="questionModalTitle">Ask a Question</h2>
         <p class="modal-subtitle">We'd love to hear from you. Send us your question and we'll get back to you as soon as possible.</p>
         <form id="questionForm" class="question-form">
           <div class="form-group">
@@ -453,7 +453,7 @@
             <button type="submit" class="btn btn-primary">Send Question</button>
           </div>
         </form>
-        <div id="formSuccess" class="form-success" style="display: none;">
+        <div id="formSuccess" class="form-success" role="status" tabindex="-1" style="display: none;">
           <p>Thank you! Your question has been sent. We'll get back to you soon.</p>
         </div>
       </div>
@@ -589,29 +589,70 @@
       const cancelBtn = document.getElementById('cancelBtn');
       const questionForm = document.getElementById('questionForm');
       const formSuccess = document.getElementById('formSuccess');
+      let isModalOpen = false;
+      let previousOverflow = '';
+      let inertBackground = [];
 
       function openModal() {
+        if (isModalOpen) return;
+        isModalOpen = true;
+        previousOverflow = document.body.style.overflow;
         questionModal.style.display = 'flex';
         questionModal.classList.add('active');
         document.body.style.overflow = 'hidden';
+
+        // Disable background siblings, including those beside the dialog's ancestors.
+        for (let node = questionModal; node !== document.body && node.parentElement; node = node.parentElement) {
+          for (const sibling of node.parentElement.children) {
+            if (sibling !== node && !sibling.inert) {
+              sibling.inert = true;
+              inertBackground.push(sibling);
+            }
+          }
+        }
+        document.getElementById('firstName').focus();
       }
 
       function closeModalFunc() {
+        if (!isModalOpen) return;
+        isModalOpen = false;
         questionModal.style.display = 'none';
         questionModal.classList.remove('active');
-        document.body.style.overflow = '';
+        inertBackground.forEach(element => { element.inert = false; });
+        inertBackground = [];
+        document.body.style.overflow = previousOverflow;
         questionForm.reset();
         formSuccess.style.display = 'none';
         questionForm.style.display = 'block';
+        askQuestionBtn.focus();
       }
 
       askQuestionBtn.addEventListener('click', openModal);
       closeModal.addEventListener('click', closeModalFunc);
       cancelBtn.addEventListener('click', closeModalFunc);
-      
-      questionModal.addEventListener('click', function(e) {
-        if (e.target === questionModal) {
+
+      questionModal.addEventListener('click', event => {
+        if (event.target === questionModal) closeModalFunc();
+      });
+
+      document.addEventListener('keydown', event => {
+        if (!isModalOpen) return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
           closeModalFunc();
+        } else if (event.key === 'Tab') {
+          const focusable = [...questionModal.querySelectorAll(
+            'button, input, textarea, select, a[href], [tabindex]'
+          )].filter(element => !element.disabled && element.tabIndex >= 0 && element.getClientRects().length);
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (!first) return;
+          if (!focusable.includes(document.activeElement) ||
+              (event.shiftKey && document.activeElement === first) ||
+              (!event.shiftKey && document.activeElement === last)) {
+            event.preventDefault();
+            (event.shiftKey ? last : first).focus();
+          }
         }
       });
 
@@ -661,6 +702,7 @@
             // Success
             questionForm.style.display = 'none';
             formSuccess.style.display = 'block';
+            if (isModalOpen) formSuccess.focus();
             submitBtn.disabled = false;
             submitBtn.textContent = originalBtnText;
             setTimeout(() => {
