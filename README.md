@@ -41,3 +41,8 @@ Keep the homepage logo and hero images eager-loaded; images in lower sections ca
 
 - Pause the homepage carousel and scroll horizontally to reach all four cards. Resume playback and confirm that the strip animates once, without accelerating.
 - Enable the operating system's reduced-motion setting and reload: the carousel should start in manual-scroll mode. Keyboard focus on the scrolling region should also pause playback.
+
+## Question dialog checks
+
+- Open the question dialog with the keyboard: focus should move to the first name field. Tab and Shift+Tab should cycle within the visible dialog controls, not the page behind it.
+- Select Cancel, use the close button, press Escape, or click the shaded backdrop. Each should close the dialog and return focus to the question button. These checks do not require sending a form submission.
