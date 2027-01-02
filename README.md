@@ -20,6 +20,7 @@ Open http://localhost:8000/ in your browser.
 - `about-us.html` and `careers.html` — company information
 - `privacy.html` and `terms.html` — legal pages
 - `style.css` — shared styling; page-specific CSS lives alongside its HTML
+- `navigation.js` — shared mobile menu behaviour for Home, How it works, Safety, About Us, and Careers
 
 ## Before publishing
 
@@ -34,8 +35,8 @@ Keep the homepage logo and hero images eager-loaded; images in lower sections ca
 
 ## Mobile navigation checks
 
-- At widths of 768px or less, open the homepage menu using Enter or Space on the menu button. Tab through the links, then press Escape; focus should return to the menu button.
-- With the menu closed, Tab should skip the hidden navigation links. Resize above 768px to confirm that the desktop navigation is available again.
+- On each of the five main navigation pages, at widths of 768px or less, open the menu using Enter or Space on the menu button. Tab through the links, then press Escape; focus should return to the menu button.
+- The current page should be announced by a screen reader. With the menu closed, Tab should skip the hidden navigation links. Resize above 768px to confirm that the desktop navigation is available again.
 
 ## Carousel checks
 
