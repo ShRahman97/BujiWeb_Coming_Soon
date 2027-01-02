@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="how-it-works.css" />
+  <script src="navigation.js" defer></script>
 </head>
 <body>
   <!-- Top Navigation -->
@@ -14,14 +15,14 @@
       <a href="index.html" class="logo">
         <img src="1_logo.png" alt="Buji Logo" class="logo-image" />
       </a>
-      <button class="hamburger-menu" id="hamburgerMenu" aria-label="Toggle menu">
+      <button type="button" class="hamburger-menu" id="hamburgerMenu" aria-label="Toggle menu" aria-controls="siteNav" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
       </button>
       <nav class="site-nav" id="siteNav">
         <a href="index.html" class="nav-link">Home</a>
-        <a href="how-it-works.html" class="nav-link">How it works</a>
+        <a href="how-it-works.html" class="nav-link" aria-current="page">How it works</a>
         <a href="safety.html" class="nav-link">Safety</a>
         <a href="about-us.html" class="nav-link">About Us</a>
         <a href="careers.html" class="nav-link">Careers</a>
@@ -321,24 +322,6 @@
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
 
-      // Hamburger menu toggle
-      const hamburgerMenu = document.getElementById('hamburgerMenu');
-      const siteNav = document.getElementById('siteNav');
-      
-      if (hamburgerMenu && siteNav) {
-        hamburgerMenu.addEventListener('click', () => {
-          hamburgerMenu.classList.toggle('active');
-          siteNav.classList.toggle('active');
-        });
-
-        // Close menu when clicking on a nav link
-        document.querySelectorAll('.nav-link').forEach(link => {
-          link.addEventListener('click', () => {
-            hamburgerMenu.classList.remove('active');
-            siteNav.classList.remove('active');
-          });
-        });
-      }
 
       // Horizontal Step Navigation
       let currentStep = 1;
